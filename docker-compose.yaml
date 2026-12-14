@@ -1,0 +1,22 @@
+services:
+  rustbox:
+    image: rustbox:latest
+    container_name: rustbox
+    restart: unless-stopped
+    environment:
+      RUSTBOX_BIN: /opt/bin
+    networks:
+      app-net:
+        aliases:
+          - rustbox.internal
+    working_dir: /opt/rustbox
+    volumes:
+      - ./rustbox:/opt/rustbox/rustbox:ro
+      - ./config.toml:/opt/rustbox/config.toml:ro
+      - ./bin:/opt/bin:ro
+      - ./data:/opt/data
+    entrypoint: ["/opt/rustbox/rustbox"]
+
+networks:
+  app-net:
+    external: true
